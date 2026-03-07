@@ -1,8 +1,7 @@
-from langchain_openai import ChatOpenAI
 from langchain_core.messages import SystemMessage, HumanMessage
 from core.state import AShareFundamentalState
 from config.prompts import PROMPT_LEAD_WRITER
-import os
+from config.llm import create_llm
 
 def report_writer_node(state: AShareFundamentalState) -> dict:
     """
@@ -12,8 +11,7 @@ def report_writer_node(state: AShareFundamentalState) -> dict:
     cause_analysis = state["cause_analysis"]
     investment_sectors = state["investment_sectors"]
     
-    # Initialize LLM
-    llm = ChatOpenAI(model="gpt-4o", temperature=0)
+    llm = create_llm(model="qwen-turbo", temperature=0)
     
     user_input = f"""
     News Content:

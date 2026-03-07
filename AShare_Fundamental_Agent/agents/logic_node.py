@@ -1,8 +1,7 @@
-from langchain_openai import ChatOpenAI
 from langchain_core.messages import SystemMessage, HumanMessage
 from core.state import AShareFundamentalState
 from config.prompts import PROMPT_INVESTMENT_STRATEGIST
-import os
+from config.llm import create_llm
 
 def investment_logic_node(state: AShareFundamentalState) -> dict:
     """
@@ -10,12 +9,7 @@ def investment_logic_node(state: AShareFundamentalState) -> dict:
     """
     raw_news = state["raw_news"]
     
-    # Initialize LLM
-    llm = ChatOpenAI(
-    model = "qwen-turbo",
-    api_key=os.getenv("DASHSCOPE_API_KEY"),
-    base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
-    )
+    llm = create_llm(model="qwen-turbo", temperature=0)
     
     messages = [
         SystemMessage(content=PROMPT_INVESTMENT_STRATEGIST),

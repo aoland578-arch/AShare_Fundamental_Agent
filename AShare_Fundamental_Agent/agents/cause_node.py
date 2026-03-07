@@ -1,8 +1,7 @@
-from langchain_openai import ChatOpenAI
 from langchain_core.messages import SystemMessage, HumanMessage
 from core.state import AShareFundamentalState
 from config.prompts import PROMPT_CAUSE_ANALYST
-import os
+from config.llm import create_llm
 
 def cause_analysis_node(state: AShareFundamentalState) -> dict:
     """
@@ -10,15 +9,7 @@ def cause_analysis_node(state: AShareFundamentalState) -> dict:
     """
     raw_news = state["raw_news"]
     
-    # Initialize LLM
-    model="qwen-turbo",
-    api_key=os.getenv("DASHSCOPE_API_KEY"),
-    base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
-    llm = ChatOpenAI(
-        model=model,
-        api_key=api_key,
-        base_url=base_url
-    ).bind_tools(tools)
+    llm = create_llm(model="qwen-turbo", temperature=0)
     
     messages = [
         SystemMessage(content=PROMPT_CAUSE_ANALYST),
