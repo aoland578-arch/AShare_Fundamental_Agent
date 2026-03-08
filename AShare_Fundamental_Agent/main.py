@@ -14,8 +14,8 @@ def main():
     print("🚀 Starting A-Share Fundamental Analysis System...")
     
     # Check if OPENAI_API_KEY is set
-    if not os.getenv("OPENAI_API_KEY"):
-        print("⚠️ OPENAI_API_KEY not found in environment variables. Please set it in .env file.")
+    if not os.getenv("DASHSCOPE_API_KEY"):
+        print("⚠️ DASHSCOPE_API_KEY not found in environment variables. Please set it in .env file.")
         print("Note: You can still run the code structure, but LLM calls will fail.")
         # We continue to let the user see the structure working until it hits the LLM
     
@@ -23,11 +23,11 @@ def main():
     try:
         app = build_graph()
     except Exception as e:
-        print(f"❌ Error building graph: {e}")
+        print(f"错误原因： {e}")
         return
 
     # Invoke the graph
-    print("Running the analysis pipeline...")
+    print("正在执行分析")
     try:
         # Initial state with empty raw_news (will be populated by news_fetcher)
         initial_state = {"raw_news": ""}
@@ -51,7 +51,7 @@ def main():
         report_path = os.path.join(output_dir, "latest_report.md")
         with open(report_path, "w", encoding="utf-8") as f:
             f.write(final_report)
-        print(f"Report saved to: {report_path}")
+        print(f"保存到: {report_path}")
         
     except Exception as e:
         print(f"❌ An error occurred during execution: {e}")

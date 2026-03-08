@@ -24,5 +24,11 @@ AShare_Fundamental_Agent/
 │   ├── __init__.py
 │   └── fetchers.py          # fetch_news
 │
+├── ui/                      # 🌟 表现层 (Frontend) - 所有界面相关都在这里
+│   ├── __init__.py
+│   ├── app.py               # 👈 Streamlit 启动主入口
+│   ├── components/          # 可复用的 UI 组件
+│   └── assets/              # 静态资源 (Logo、自定义 CSS 样式等)
+│
 └── output/                  # 📁 产出物归档
     └── reports/             # 自动保存生成的 Markdown 投研报告

@@ -18,8 +18,7 @@ def _fetch_text(url: str) -> str:
 
 def get_financial_news(urls: Optional[List[str]] = None) -> List[Dict]:
     target_urls = urls or [
-        "https://www.cls.cn/detail/2304910",
-        "https://news.10jqka.com.cn/20260306/c675121885.shtml",
+        "https://www.cls.cn/detail/2304612"
     ]
     results: List[Dict] = []
     for url in target_urls:
