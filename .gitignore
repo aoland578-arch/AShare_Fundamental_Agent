@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+dist/
+build/
+
+# Virtual env
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+
+# Logs
+*.log
+
+# Project specific
+.env
+.streamlit/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+AShare_Fundamental_Agent/.env
+AShare_Fundamental_Agent/output/
